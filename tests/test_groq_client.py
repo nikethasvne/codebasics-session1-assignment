@@ -13,7 +13,7 @@ from groq import (
     RateLimitError,
 )
 
-from groq_client import ERROR_MESSAGES, GroqWorkoutClient
+from groq_client import DEFAULT_SYSTEM_PROMPT, ERROR_MESSAGES, GroqWorkoutClient
 
 
 def _status_response(status_code: int) -> MagicMock:
@@ -125,6 +125,15 @@ def test_message_for_known_and_unknown_codes():
     assert client.message_for("rate_limit") == ERROR_MESSAGES["rate_limit"]
     assert client.message_for("not_a_real_code") == ERROR_MESSAGES["unexpected"]
     assert client.message_for(None) == ERROR_MESSAGES["unexpected"]
+
+
+def test_default_prompt_has_strict_rules_and_layout():
+    assert "days_available" in DEFAULT_SYSTEM_PROMPT
+    assert "equipment_access" in DEFAULT_SYSTEM_PROMPT
+    assert "injuries" in DEFAULT_SYSTEM_PROMPT
+    assert "Sets" in DEFAULT_SYSTEM_PROMPT
+    assert "Reps" in DEFAULT_SYSTEM_PROMPT
+    assert "Rest" in DEFAULT_SYSTEM_PROMPT
 
 
 def test_create_called_with_expected_args():

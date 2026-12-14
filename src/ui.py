@@ -74,12 +74,16 @@ class WorkoutPlannerUI:
         )
         if "No equipment" in equipment_access and "Full gym" in equipment_access:
             st.error("No equipment and Full gym can't both be selected.")
-        injuries = st.multiselect(
+        injuries = st.text_area(
             "Enter your injuries or limitations",
-            ["None", "bad knees", "backpain"],
+            placeholder=(
+                "Examples: None · bad knees · back pain · no overhead pressing"
+            ),
+            help=(
+                "Free text is allowed. Write None if you have no limitations, "
+                "or describe any injuries/movement restrictions."
+            ),
         )
-        if "None" in injuries and len(injuries) > 1:
-            st.error("None can't be combined with other injuries or limitations.")
         return {
             "name": name,
             "age": age,

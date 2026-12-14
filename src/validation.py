@@ -11,7 +11,7 @@ def validate_inputs(
     age: float | int,
     weight: float | int,
     equipment_access: list[str],
-    injuries: list[str],
+    injuries: str,
 ) -> list[str]:
     """Validate intake-form fields. Returns a list of error messages (empty if valid)."""
     errors: list[str] = []
@@ -35,10 +35,10 @@ def validate_inputs(
     elif "No equipment" in equipment_access and "Full gym" in equipment_access:
         errors.append("Choose either No equipment or Full gym, not both.")
 
-    if not injuries:
-        errors.append("Provide your injuries or mention none")
-    elif "None" in injuries and len(injuries) > 1:
-        errors.append("Choose either None or specific injuries, not both.")
+    if not injuries or not injuries.strip():
+        errors.append(
+            "Describe your injuries or limitations, or write None if you have none."
+        )
 
     return errors
 
@@ -56,7 +56,7 @@ def build_profile(
     equipment_access: list[str],
     location: str,
     days_available: float | int,
-    injuries: list[str],
+    injuries: str,
 ) -> dict[str, Any]:
     """Build the JSON-serializable user profile dict."""
     return {
@@ -72,5 +72,5 @@ def build_profile(
         "equipment_access": equipment_access,
         "location": location,
         "days_available": int(days_available),
-        "injuries": injuries,
+        "injuries": injuries.strip(),
     }

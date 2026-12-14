@@ -15,7 +15,7 @@ Inputs include:
 - Goal and time frame
 - Equipment and location
 - Days available per week
-- Injuries or limitations
+- Injuries or limitations (free text, e.g. “no overhead pressing”)
 
 ## Requirements
 
