@@ -48,11 +48,21 @@ uv run streamlit run src/workout_planner.py
 
 The app opens at [http://localhost:8501](http://localhost:8501).
 
+## Tests
+
+```bash
+uv run pytest
+```
+
 ## Project layout
 
 ```text
 .
-├── src/workout_planner.py   # Streamlit UI and Groq call
+├── src/
+│   ├── workout_planner.py   # App entry point
+│   ├── ui.py                # Streamlit UI (WorkoutPlannerUI)
+│   ├── groq_client.py       # Groq LLM wrapper (GroqWorkoutClient)
+│   └── validation.py        # Business rules / input validation
 ├── pyproject.toml           # Project metadata and dependencies
 ├── uv.lock                  # Locked dependency versions
 ├── .python-version          # Python 3.13
